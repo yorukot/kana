@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Kana</title>
+    <meta name="description" content="Learn and remember hiragana and katakana." />
+    <meta name="theme-color" content="#fbfcfa" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Kana" />
+    <!-- Sets the saved theme before first paint. External because of the CSP. -->
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Kana needs JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

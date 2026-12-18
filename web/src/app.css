@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* Kana and romaji. Klee follows handwriting the way school textbooks do. */
+@font-face {
+  font-family: 'Klee One';
+  src: url('./fonts/klee-one-kana.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  src: url('./fonts/zen-kaku-gothic-kana.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Shippori Mincho';
+  src: url('./fonts/shippori-mincho-kana.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+/*
+ * The palette comes from one object: the double-ended vermilion and Prussian
+ * blue pencil that Japanese teachers mark work with. Blue carries structure,
+ * vermilion carries marks and the one main action on a screen.
+ */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fbfcfa, #10151f);
+  --panel: light-dark(#eff3f8, #181f2d);
+  --ink: light-dark(#151e38, #edf0f5);
+  --ink-2: light-dark(#4a5573, #aab4c9);
+  --ink-3: light-dark(#667089, #8690a8);
+  --rule: light-dark(#d5deec, #283349);
+  --rule-strong: light-dark(#a9b8d4, #46557a);
+  --field: light-dark(#2447a8, #1c3278);
+  --field-deep: light-dark(#1b378a, #14255c);
+  --field-line: light-dark(#ffffff2e, #ffffff1f);
+  --on-field: #ffffff;
+  --on-field-2: light-dark(#d3ddf7, #c0cdf0);
+  --blue: light-dark(#2f55b5, #5d86e6);
+  --red: light-dark(#d9402a, #e8593f);
+  --red-ink: light-dark(#bb331f, #ff8369);
+  --action: light-dark(#cc3a24, #d2432c);
+  --action-hover: light-dark(#b3301c, #e0543d);
+
+  --kana: 'Klee One', 'Hiragino Maru Gothic ProN', 'Yu Kyokasho', sans-serif;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root[data-kana='gothic'] {
+  --kana: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+:root[data-kana='mincho'] {
+  --kana: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-field: var(--field);
+  --color-field-deep: var(--field-deep);
+  --color-on-field: var(--on-field);
+  --color-on-field-2: var(--on-field-2);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-red-ink: var(--red-ink);
+
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-kana: var(--kana);
+  --font-klee: 'Klee One', 'Instrument Sans', sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.3;
+  --text-xl: 2rem;
+  --text-xl--line-height: 1.12;
+  --text-2xl: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-2xl--line-height: 1.04;
+
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 52rem;
+  --breakpoint-lg: 68rem;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button,
+  select,
+  summary,
+  a {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-field :focus-visible {
+    outline-color: var(--on-field);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--blue) 28%, transparent);
+  }
+}
+
+@utility gutter {
+  padding-inline: max(clamp(1rem, 4.5vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+@utility wrap-page {
+  margin-inline: auto;
+  max-width: 76rem;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

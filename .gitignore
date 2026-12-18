@@ -1,0 +1,8 @@
+/kana
+/data/
+/web/node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+/web/test-results/
+/web/playwright-report/
+__pycache__/

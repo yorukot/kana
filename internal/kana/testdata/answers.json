@@ -1,0 +1,23 @@
+[
+  {"id": "shi", "track": "hiragana", "answer": "shi", "correct": true},
+  {"id": "shi", "track": "hiragana", "answer": "si", "correct": true},
+  {"id": "shi", "track": "katakana", "answer": "  SHI ", "correct": true},
+  {"id": "shi", "track": "hiragana", "answer": "ｓｈｉ", "correct": true},
+  {"id": "shi", "track": "hiragana", "answer": "chi", "correct": false},
+  {"id": "shi", "track": "hiragana", "answer": "sh", "correct": false},
+  {"id": "chi", "track": "hiragana", "answer": "ti", "correct": true},
+  {"id": "tsu", "track": "hiragana", "answer": "tu", "correct": true},
+  {"id": "tsu", "track": "hiragana", "answer": "su", "correct": false},
+  {"id": "fu", "track": "hiragana", "answer": "hu", "correct": true},
+  {"id": "wo", "track": "hiragana", "answer": "wo", "correct": true},
+  {"id": "wo", "track": "hiragana", "answer": "o", "correct": true},
+  {"id": "o", "track": "hiragana", "answer": "o", "correct": true},
+  {"id": "o", "track": "hiragana", "answer": "wo", "correct": false},
+  {"id": "o", "track": "listening", "answer": "wo", "correct": true},
+  {"id": "n", "track": "hiragana", "answer": "n", "correct": true},
+  {"id": "n", "track": "hiragana", "answer": "nn", "correct": true},
+  {"id": "n", "track": "hiragana", "answer": "n’", "correct": true},
+  {"id": "n", "track": "hiragana", "answer": "nu", "correct": false},
+  {"id": "a", "track": "hiragana", "answer": "", "correct": false},
+  {"id": "a", "track": "hiragana", "answer": "aa", "correct": false}
+]

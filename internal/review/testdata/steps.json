@@ -1,0 +1,22 @@
+[
+  {"state": "new", "remaining": 0, "result": "again", "next": "learning", "nextRemaining": 2},
+  {"state": "new", "remaining": 0, "result": "hard", "next": "learning", "nextRemaining": 2},
+  {"state": "new", "remaining": 0, "result": "good", "next": "learning", "nextRemaining": 1},
+  {"state": "new", "remaining": 0, "result": "easy", "next": "review", "nextRemaining": 0},
+  {"state": "learning", "remaining": 2, "result": "again", "next": "learning", "nextRemaining": 2},
+  {"state": "learning", "remaining": 2, "result": "hard", "next": "learning", "nextRemaining": 2},
+  {"state": "learning", "remaining": 2, "result": "good", "next": "learning", "nextRemaining": 1},
+  {"state": "learning", "remaining": 2, "result": "easy", "next": "review", "nextRemaining": 0},
+  {"state": "learning", "remaining": 1, "result": "again", "next": "learning", "nextRemaining": 2},
+  {"state": "learning", "remaining": 1, "result": "hard", "next": "learning", "nextRemaining": 1},
+  {"state": "learning", "remaining": 1, "result": "good", "next": "review", "nextRemaining": 0},
+  {"state": "learning", "remaining": 1, "result": "easy", "next": "review", "nextRemaining": 0},
+  {"state": "review", "remaining": 0, "result": "again", "next": "relearning", "nextRemaining": 1},
+  {"state": "review", "remaining": 0, "result": "hard", "next": "review", "nextRemaining": 0},
+  {"state": "review", "remaining": 0, "result": "good", "next": "review", "nextRemaining": 0},
+  {"state": "review", "remaining": 0, "result": "easy", "next": "review", "nextRemaining": 0},
+  {"state": "relearning", "remaining": 1, "result": "again", "next": "relearning", "nextRemaining": 1},
+  {"state": "relearning", "remaining": 1, "result": "hard", "next": "relearning", "nextRemaining": 1},
+  {"state": "relearning", "remaining": 1, "result": "good", "next": "review", "nextRemaining": 0},
+  {"state": "relearning", "remaining": 1, "result": "easy", "next": "review", "nextRemaining": 0}
+]
