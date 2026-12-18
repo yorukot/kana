@@ -129,6 +129,18 @@ Use `--trust-proxy` only when every request comes through your proxy. Otherwise 
 
 `GET /api/health` needs no login and suits a monitoring check.
 
+### Run in a container
+
+The `Dockerfile` puts the same binary into an otherwise empty image. Keep `/data` on a volume:
+
+```sh
+docker build -t kana .
+docker run -d --name kana --restart unless-stopped -p 127.0.0.1:8080:8080 -v kana-data:/data \
+  -e KANA_PASSWORD='a long password' -e KANA_PUBLIC_URL=https://kana.example.com kana
+```
+
+To back up: `docker exec kana /kana backup /data/backup.db`.
+
 ### Back up and restore
 
 ```sh
@@ -187,6 +199,7 @@ make e2e     # browser tests against the real binary, needs Google Chrome
 | `internal/database` | SQLite setup, migrations and backup |
 | `internal/httpserver` | HTTP API and static files |
 | `web` | Svelte frontend, service worker and browser tests |
+| `Dockerfile` | Optional container image |
 | `tools` | Scripts that made the recordings, fonts and icons, and a demo data generator |
 
 `internal/kana/kana.json` is the single list of characters, used by both the server and the frontend. To change the database, add a numbered file to `internal/database/migrations`.
